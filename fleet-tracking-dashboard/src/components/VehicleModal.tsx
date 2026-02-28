@@ -21,6 +21,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { useVehicles } from '../context/VehicleContext';
 import vehicleAPI from '../services/api';
 import { Vehicle } from '../types/vehicle';
+import './styles.css';
 
 const VehicleModal: React.FC = () => {
   const { selectedVehicle, selectVehicle } = useVehicles();
@@ -94,26 +95,10 @@ const VehicleModal: React.FC = () => {
     label: string;
     children: React.ReactNode;
   }> = ({ icon, label, children }) => (
-    <Box
-      sx={{
-        p: 2,
-        backgroundColor: '#fff',
-        border: '1px solid #eee',
-        borderLeft: '4px solid #2196F3',
-        borderLeftWidth: '4px',
-        borderRadius: 2,
-      }}
-    >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+    <Box className="modal-section">
+      <Box className="modal-section-header">
         {icon}
-        <Typography
-          sx={{
-            fontSize: '0.75rem',
-            fontWeight: 600,
-            color: '#666',
-            letterSpacing: '0.5px',
-          }}
-        >
+        <Typography className="modal-section-label">
           {label}
         </Typography>
       </Box>
@@ -125,27 +110,24 @@ const VehicleModal: React.FC = () => {
     <Dialog open={Boolean(selectedVehicle)} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogContent sx={{ p: 0 }}>
         {loading ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 4 }}>
+          <Box className="loading-container">
             <CircularProgress />
           </Box>
         ) : (
           <Box>
             {/* Header */}
-            <Box sx={{ p: 3, borderBottom: '1px solid #eee', backgroundColor: '#f9f9f9' }}>
-              <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
-                <Box sx={{ flex: 1 }}>
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 700, fontSize: '1.8rem', mb: 0.5 }}
-                  >
+            <Box className="modal-header">
+              <Box className="modal-header-top">
+                <Box className="modal-header-flex">
+                  <Typography className="modal-vehicle-title">
                     {vehicle.vehicleNumber}
                   </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Box className="modal-header-info">
                     <PersonIcon sx={{ fontSize: '1rem', color: '#666' }} />
-                    <Typography sx={{ fontSize: '0.9rem', color: '#666' }}>
+                    <Typography className="modal-driver-info">
                       {vehicle.driverName}
                     </Typography>
-                    <Typography sx={{ fontSize: '0.9rem', color: '#999' }}>•</Typography>
+                    <Typography className="modal-divider">•</Typography>
                     <Chip
                       label={getStatusLabel(vehicle.status)}
                       color={getStatusColor(vehicle.status)}
@@ -157,7 +139,7 @@ const VehicleModal: React.FC = () => {
                 </Box>
                 <Button
                   onClick={handleClose}
-                  sx={{ color: '#999', minWidth: 'auto', fontSize: '1.5rem', p: 0 }}
+                  className="modal-close-button"
                 >
                   ✕
                 </Button>
@@ -165,31 +147,31 @@ const VehicleModal: React.FC = () => {
             </Box>
 
             {/* Content Grid */}
-            <Box sx={{ p: 3 }}>
+            <Box className="modal-content">
               <Grid container spacing={2.5}>
                 {/* Row 1 */}
                 <Grid item xs={12} sm={6}>
                   <Section
                     icon={
                       isDelivered ? (
-                        <CheckCircleIcon sx={{ color: '#4CAF50', fontSize: '1.2rem' }} />
+                        <CheckCircleIcon className="icon-green" />
                       ) : (
-                        <DirectionsCarIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />
+                        <DirectionsCarIcon className="icon-blue" />
                       )
                     }
                     label="STATUS"
                   >
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: isDelivered ? '#4CAF50' : '#333' }}>
+                    <Typography variant="h6" className={`modal-section-value ${isDelivered ? 'delivered' : ''}`}>
                       {getStatusLabel(vehicle.status)}
                     </Typography>
                   </Section>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<DirectionsCarIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<DirectionsCarIcon className="icon-blue" />}
                     label="CURRENT SPEED"
                   >
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#333' }}>
+                    <Typography variant="h6" className="modal-section-value">
                       {vehicle.speed} mph
                     </Typography>
                   </Section>
@@ -198,20 +180,20 @@ const VehicleModal: React.FC = () => {
                 {/* Row 2 */}
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<PersonIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<PersonIcon className="icon-blue" />}
                     label="DRIVER"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem' }}>
+                    <Typography className="modal-section-value">
                       {vehicle.driverName}
                     </Typography>
                   </Section>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<PhoneIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<PhoneIcon className="icon-blue" />}
                     label="PHONE"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem' }}>
+                    <Typography className="modal-section-value">
                       {vehicle.driverPhone}
                     </Typography>
                   </Section>
@@ -220,20 +202,20 @@ const VehicleModal: React.FC = () => {
                 {/* Row 3 */}
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<LocationOnIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<LocationOnIcon className="icon-blue" />}
                     label="DESTINATION"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem' }}>
+                    <Typography className="modal-section-value">
                       {vehicle.destination}
                     </Typography>
                   </Section>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<LocationOnIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<LocationOnIcon className="icon-blue" />}
                     label="LOCATION"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem' }}>
+                    <Typography className="modal-section-value">
                       {vehicle.currentLocation.lat.toFixed(6)},
                       <br />
                       {vehicle.currentLocation.lng.toFixed(6)}
@@ -244,10 +226,10 @@ const VehicleModal: React.FC = () => {
                 {/* Row 4 */}
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<BatteryFullIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<BatteryFullIcon className="icon-blue" />}
                     label="BATTERY LEVEL"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem', mb: 1 }}>
+                    <Typography className="modal-section-value mb-1">
                       {vehicle.batteryLevel}%
                     </Typography>
                     <LinearProgress
@@ -266,10 +248,10 @@ const VehicleModal: React.FC = () => {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Section
-                    icon={<LocalGasStationIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<LocalGasStationIcon className="icon-blue" />}
                     label="FUEL LEVEL"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem', mb: 1 }}>
+                    <Typography className="modal-section-value mb-1">
                       {vehicle.fuelLevel}%
                     </Typography>
                     <LinearProgress
@@ -290,10 +272,10 @@ const VehicleModal: React.FC = () => {
                 {/* Row 5 - Full width */}
                 <Grid item xs={12}>
                   <Section
-                    icon={<AccessTimeIcon sx={{ color: '#2196F3', fontSize: '1.2rem' }} />}
+                    icon={<AccessTimeIcon className="icon-blue" />}
                     label="LAST UPDATED"
                   >
-                    <Typography sx={{ fontWeight: 600, color: '#333', fontSize: '1rem' }}>
+                    <Typography className="modal-section-value">
                       {formatDate(vehicle.lastUpdated)}
                     </Typography>
                   </Section>

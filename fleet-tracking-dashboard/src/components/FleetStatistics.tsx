@@ -5,6 +5,7 @@ import Group from '@mui/icons-material/Group';
 import TrendingUp from '@mui/icons-material/TrendingUp';
 import Moving from '@mui/icons-material/Moving';
 import WatchLater from '@mui/icons-material/WatchLater';
+import './styles.css';
 
 
 const FleetStatistics: React.FC = () => {
@@ -54,28 +55,20 @@ const FleetStatistics: React.FC = () => {
   ];
 
   return (
-    <Paper sx={{ p: 2.5, mb: 3, border: '1px solid #eee' }}>
+    <Paper className="fleet-stats-paper">
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
+      <Typography variant="h6" className="stats-title">
         <WatchLater sx={{ fontSize: 16, verticalAlign: 'middle', mr: 0.3 }} />  Fleet Statistics
       </Typography>
       <Grid container spacing={2}>
         {stats.map((stat, index) => (
           <Grid item xs={6} key={index}>
-            <Paper
-              sx={{
-                p: 1,
-                textAlign: 'center',
-                borderRadius: 2,
-                boxShadow: 'none',
-                border: '1px solid #eee',
-              }}
-            >
-              <Typography variant="h5" sx={{ fontWeight: 700, color: '#333' }}>
+            <Paper className="stat-card">
+              <Typography variant="h5" className="stat-value">
                 {stat.value}{stat.unit ? ` ${stat.unit}` : ''}
               </Typography>
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 4, fontSize: '0.85rem', color: '#666' }}>
-                {stat.icon}{stat.label}
+              <div className="stat-label">
+                {stat.icon}<span>{stat.label}</span>
               </div>
             </Paper>
           </Grid>

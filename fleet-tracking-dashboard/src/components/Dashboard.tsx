@@ -7,9 +7,10 @@ import VehicleModal from './VehicleModal';
 import { useVehicles } from '../context/VehicleContext';
 import webSocketService from '../services/websocket';
 import WatchLater from '@mui/icons-material/WatchLater';
+import './styles.css';
 
 const Dashboard: React.FC = () => {
-  const { error, vehicles } = useVehicles();
+  const { vehicles } = useVehicles();
   const [lastUpdate, setLastUpdate] = useState<Date>(new Date());
   const [timeAgo, setTimeAgo] = useState<string>('now');
 
@@ -43,14 +44,14 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <Container maxWidth="xl" sx={{ pt: 3, pb: 3, backgroundColor: '#fff' }}>
+    <Container maxWidth="xl" className="dashboard-container">
       {/* Header */}
-      <Box sx={{ padding: '0 0 16px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #eee'}}>
+      <Box className="dashboard-header">
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 700 }}>
+          <Typography variant="h5" className="dashboard-title">
             Fleet Tracking Dashboard
           </Typography>
-          <Typography variant="body2" color="textSecondary">
+          <Typography variant="body2" className="text-secondary">
             Real-time vehicle monitoring • LogiNext Case Study
           </Typography>
         </Box>
@@ -61,16 +62,7 @@ const Dashboard: React.FC = () => {
         <Grid item xs={12} md={3}>
           <StatusFilter />
           <FleetStatistics />
-          <Paper
-            sx={{
-                p: 2,
-                textAlign: 'center',
-                backgroundColor: '#f5f5f5',
-                borderRadius: 1,
-                boxShadow: 'none',
-                border: '1px solid #eee',
-            }}
-          >
+          <Paper className="update-info-paper">
            <Typography variant="caption" color="textSecondary">
               <WatchLater sx={{ fontSize: 16, verticalAlign: 'middle', mr: 0.3 }} /> Updated {timeAgo} • Next update in {getNextUpdateTime()}
             </Typography>
@@ -80,8 +72,8 @@ const Dashboard: React.FC = () => {
         {/* Right Content - Vehicle List */}
         <Grid item xs={12} md={9}>
           <Paper sx={{ p: 3 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-              <Typography variant="h6" sx={{ fontWeight: 600 }}>
+            <Box className="vehicle-header">
+              <Typography variant="h6" className="vehicle-count-title">
                 Vehicles ({vehicles.length})
               </Typography>
               {webSocketService.isConnected() && (
@@ -90,7 +82,7 @@ const Dashboard: React.FC = () => {
                   color="success"
                   variant="outlined"
                   size="small"
-                  sx={{ fontWeight: 600, color: '#4CAF50', borderColor: '#4CAF50' }}
+                  className="live-badge"
                 />
               )}
             </Box>

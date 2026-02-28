@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import { useVehicles } from '../context/VehicleContext';
 import { Vehicle } from '../types/vehicle';
+import './styles.css';
 
 const VehicleList: React.FC = () => {
   const { filteredVehicles, selectedVehicle, selectVehicle, loading } = useVehicles();
@@ -39,7 +40,7 @@ const VehicleList: React.FC = () => {
 
   if (loading) {
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', p: 4 }}>
+      <Box className="loading-container">
         <CircularProgress />
       </Box>
     );
@@ -50,25 +51,25 @@ const VehicleList: React.FC = () => {
 
   if (vehicles.length === 0) {
     return (
-      <Paper sx={{ p: 3, textAlign: 'center' }}>
+      <Paper className="no-data-container">
         <Typography color="textSecondary">No vehicles found</Typography>
       </Paper>
     );
   }
 
   return (
-    <TableContainer component={Paper} sx={{ height: 'calc(100vh - 220px)', overflowY: 'auto', boxShadow: 'none', border: '1px solid #eee' }}>
-      <Table sx={{ minWidth: 650 }} aria-label="vehicles table">
+    <TableContainer component={Paper} className="vehicle-list-container">
+      <Table className="vehicle-table">
         <TableHead>
-          <TableRow sx={{ backgroundColor: '#f9f9f9', borderBottom: '2px solid #eee' }}>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Vehicle</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Driver</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Status</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Speed</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Destination</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>ETA</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Last Update</TableCell>
-            <TableCell sx={{ fontWeight: 700, color: '#333', fontSize: '0.9rem' }}>Location</TableCell>
+          <TableRow className="vehicle-table-header">
+            <TableCell className="table-header-cell">Vehicle</TableCell>
+            <TableCell className="table-header-cell">Driver</TableCell>
+            <TableCell className="table-header-cell">Status</TableCell>
+            <TableCell className="table-header-cell">Speed</TableCell>
+            <TableCell className="table-header-cell">Destination</TableCell>
+            <TableCell className="table-header-cell">ETA</TableCell>
+            <TableCell className="table-header-cell">Last Update</TableCell>
+            <TableCell className="table-header-cell">Location</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -77,20 +78,19 @@ const VehicleList: React.FC = () => {
               key={vehicle.id}
               onClick={() => selectVehicle(vehicle)}
               selected={selectedVehicle?.id === vehicle.id}
+              className={`vehicle-table-row ${selectedVehicle?.id === vehicle.id ? 'selected' : ''}`}
               sx={{
-                cursor: 'pointer',
                 '&:hover': {
                   backgroundColor: '#f9f9f9',
                 },
-                backgroundColor: selectedVehicle?.id === vehicle.id ? '#e3f2fd' : 'transparent',
               }}
             >
               <TableCell sx={{ fontWeight: 500 }}>
-                <span style={{ color: '#2196F3', textDecoration: 'none', fontWeight: 500 }}>
+                <span className="vehicle-id-cell">
                   {vehicle.vehicleNumber}
                 </span>
               </TableCell>
-              <TableCell sx={{ fontSize: '0.9rem' }}>{vehicle.driverName}</TableCell>
+              <TableCell className="table-cell-normal">{vehicle.driverName}</TableCell>
               <TableCell>
                 <Chip
                   label={getStatusLabel(vehicle.status)}

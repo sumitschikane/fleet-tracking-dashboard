@@ -9,6 +9,7 @@ import WifiIcon from '@mui/icons-material/Wifi';
 import WifiOff from '@mui/icons-material/WifiOff';
 import FilterList from '@mui/icons-material/FilterList';
 import { useVehicles } from '../context/VehicleContext';
+import './styles.css';
 
 const StatusFilter: React.FC = () => {
   const { vehicles, selectedStatus, filterByStatus, error } = useVehicles();
@@ -65,16 +66,16 @@ const StatusFilter: React.FC = () => {
   );
 
   return (
-    <Paper sx={{ p: 2.5, mb: 3, border: '1px solid #eee' }}>
-      <Box sx={{ mb: 2.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+    <Paper className="status-filter-paper">
+      <Box className="live-status-box">
         {liveStatusButton}
       </Box>
 
-      <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2, fontSize: '0.85rem' }}>
+      <Typography variant="subtitle2" className="filter-title">
         <FilterList fontSize="small" sx={{ mr: 0.5, height: '14px', width: '14px' }} /> Filter by Status
       </Typography>
 
-      <Box sx={{ display: 'flex', flexDirection: 'row', gap: 1, flexWrap: 'wrap' }}>
+      <Box className="filter-buttons-container">
         {statuses.map((status) => {
           const isSelected = (status.key === 'all' && isAllSelected) || selectedStatus === status.key;
           const btnColor = getStatusButtonColor(status.key);
@@ -85,7 +86,7 @@ const StatusFilter: React.FC = () => {
               variant={isSelected ? 'contained' : 'outlined'}
               size="small"
               sx={{
-                flex: '1 1 calc(50% - 8px)', // two buttons per row with gap
+                flex: '1 1 calc(50% - 8px)',
                 justifyContent: 'space-between',
                 textTransform: 'none',
                 fontWeight: isSelected ? 600 : 500,
@@ -97,9 +98,9 @@ const StatusFilter: React.FC = () => {
                 },
               }}
             >
-              <Box component="span" sx={{ display: 'inline-flex', width: 8, height: 8, borderRadius: '50%', backgroundColor: btnColor, mr: 1, mt: '4px' }} />
+              <Box component="span" className="status-button-color-dot" sx={{ backgroundColor: btnColor }} />
               <span>{status.label}</span>
-              <span style={{ marginLeft: 'auto', fontWeight: 700 }}>({status.displayCount})</span>
+              <span className="status-count">({status.displayCount})</span>
             </Button>
           );
         })}
