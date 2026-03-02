@@ -55,38 +55,14 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const fetchStatistics = useCallback(async () => {
     try {
-      // Calculate statistics from vehicles array
-      const stats: Statistics = {
-        total_vehicles: vehicles.length,
-        in_transit: 0,
-        idle: 0,
-        delivered: 0,
-        maintenance: 0,
-      };
-
-      // Count vehicles by status
-      vehicles.forEach((vehicle) => {
-        switch (vehicle.status) {
-          case 'en_route':
-            stats.in_transit++;
-            break;
-          case 'idle':
-            stats.idle++;
-            break;
-          case 'delivered':
-            stats.delivered++;
-            break;
-          case 'maintenance':
-            stats.maintenance++;
-            break;
-        }
-      });
-
+      const stats = await vehicleAPI.getStatistics();
       setStatistics(stats);
     } catch (err) {
-      console.error('Failed to calculate statistics:', err);
+      console.error('Failed to fetch statistics from API:', err);
+      setStatistics(null);
+      setError('Unable to load latest statistics from server');
     }
-  }, [vehicles]);
+  }, []);
 
   const selectVehicle = useCallback((vehicle: Vehicle | null) => {
     setSelectedVehicle(vehicle);
@@ -151,10 +127,10 @@ export const VehicleProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
   }, [fetchVehicles, connectWebSocket, disconnectWebSocket]);
 
-  // Recalculate statistics whenever vehicles change
+  // Fetch statistics once on mount or when fetchStatistics changes
   useEffect(() => {
     fetchStatistics();
-  }, [vehicles, fetchStatistics]);
+  }, [fetchStatistics]);
 
   const value: VehicleContextType = {
     vehicles,

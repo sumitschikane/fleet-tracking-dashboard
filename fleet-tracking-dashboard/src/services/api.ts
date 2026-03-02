@@ -71,7 +71,28 @@ class VehicleAPI {
   async getStatistics(): Promise<Statistics> {
     try {
       const response = await this.api.get('/api/statistics');
-      return response.data;
+      const data = response.data;
+
+      // expected format: { success: true, data: { total, idle, en_route, delivered, average_speed, timestamp }}
+      if (data && data.success && data.data) {
+        const d = data.data;
+        // map API fields into our local Statistics shape
+        const stats: Statistics = {
+          total_vehicles: d.total ?? 0,
+          in_transit: d.en_route ?? 0,
+          idle: d.idle ?? 0,
+          delivered: d.delivered ?? 0,
+          maintenance: 0, // not provided by endpoint
+          average_speed: d.average_speed,
+          timestamp: d.timestamp,
+        };
+        return stats;
+      }
+
+      // if API indicated failure, propagate error
+      const errMsg = (data && (data.error || data.message)) || 'Unexpected response';
+      console.error('Statistics API returned failure', data);
+      throw new Error(errMsg);
     } catch (error) {
       console.error('Error fetching statistics:', error);
       throw error;

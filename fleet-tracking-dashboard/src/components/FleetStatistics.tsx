@@ -9,26 +9,27 @@ import './styles.css';
 
 
 const FleetStatistics: React.FC = () => {
-  const { statistics, vehicles } = useVehicles();
+  const { statistics } = useVehicles();
 
   if (!statistics) {
     return <Typography>Loading statistics...</Typography>;
   }
 
-  // Calculate average speed
-  const avgSpeed = vehicles.length > 0
-    ? Math.round(
-        vehicles.reduce((sum, v) => sum + v.speed, 0) / vehicles.length
-      )
-    : 0;
+  // average speed comes directly from API (optional) or zero if missing
+  const avgSpeed =
+    typeof statistics.average_speed === 'number'
+      ? Math.round(statistics.average_speed)
+      : 0;
 
-  const lastUpdateTime = vehicles.length > 0
-    ? new Date(vehicles[0]?.lastUpdated || Date.now())
-    : new Date();
-  const hours = lastUpdateTime.getHours().toString().padStart(2, '0');
-  const minutes = lastUpdateTime.getMinutes().toString().padStart(2, '0');
-  const seconds = lastUpdateTime.getSeconds().toString().padStart(2, '0');
-  const lastUpdateStr = `${hours}:${minutes}:${seconds}`;
+  // timestamp field should exist; default to empty string
+  let lastUpdateStr = '';
+  if (statistics.timestamp) {
+    const ts = new Date(statistics.timestamp);
+    const hours = ts.getHours().toString().padStart(2, '0');
+    const minutes = ts.getMinutes().toString().padStart(2, '0');
+    const seconds = ts.getSeconds().toString().padStart(2, '0');
+    lastUpdateStr = `${hours}:${minutes}:${seconds}`;
+  }
 
   const stats = [
     {

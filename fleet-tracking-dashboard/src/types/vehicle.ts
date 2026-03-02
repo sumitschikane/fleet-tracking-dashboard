@@ -17,11 +17,16 @@ export interface Vehicle {
 }
 
 export interface Statistics {
+  // fields that we calculate locally or derive from the API
   total_vehicles: number;
   in_transit: number;
   idle: number;
   delivered: number;
   maintenance: number;
+
+  // optional properties returned by the /api/statistics endpoint
+  average_speed?: number;
+  timestamp?: string;
   on_route?: number;
 }
 
